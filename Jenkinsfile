@@ -64,6 +64,15 @@ pipeline {
                 bat 'docker build -t %IMAGE_NAME% .'
             }
         }
+		
+		
+		stage('Verify Docker') {
+    steps {
+        bat 'where docker'
+        bat 'docker --version'
+        bat 'docker info'
+    }
+}
 
     }
 
