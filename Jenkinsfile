@@ -65,6 +65,20 @@ pipeline {
             }
         }
 		
+		stage('Deploy') {
+    steps {
+        bat 'docker stop springboot-container || exit /b 0'
+        bat 'docker rm springboot-container || exit /b 0'
+
+        bat '''
+        docker run -d ^
+          -p 8081:8080 ^
+          --name springboot-container ^
+          springboot-app:latest
+        '''
+    }
+}
+		
 		
 		stage('Verify Docker') {
     steps {
