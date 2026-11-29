@@ -14,7 +14,7 @@ public class Controller {
 
     @GetMapping("/greeting")
     public String getGreeting() {
-        return "Hello, CICD -2!";
+        return "Hello, CICD -3!";
     }
 
 }
